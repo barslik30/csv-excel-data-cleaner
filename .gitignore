@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# PyCharm files
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Data files / exports
+*.csv
+*.xlsx
+*.xls
+
+# Optional output folders
+exports/
+output/
+cleaned_files/
