@@ -54,6 +54,7 @@ class GraphBrain:
 
             plt.xlabel(get_x)
             plt.ylabel(get_y)
+            plt.title(f"Scatter Plot: {get_y} by {get_x}")
             plt.tight_layout()
             plt.show()
             return
@@ -64,6 +65,25 @@ class GraphBrain:
             plt.xlabel(get_y)
             plt.ylabel("Frequency")
             plt.title(f"{get_y} Histogram")
+            plt.tight_layout()
+            plt.show()
+            return
+
+        if paragraph == "Pie Chart":
+            if agg_fun == "Choose option":
+                messagebox.showwarning("Warning", "Please choose aggregation function")
+                return
+
+            graph_data = df.groupby(get_x)[get_y].agg(agg_fun)
+
+            graph_data.plot(
+                kind="pie",
+                autopct="%1.1f%%",
+                startangle=90
+            )
+
+            plt.ylabel("")
+            plt.title(f"Pie Chart: {get_y} by {get_x}")
             plt.tight_layout()
             plt.show()
             return
